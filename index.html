@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для Леечки ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Amatic SC', cursive;
+            background: #fce4ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        .container {
+            background: rgba(255,255,255,0.88);
+            backdrop-filter: blur(8px);
+            padding: 40px 30px;
+            border-radius: 60px 20px 60px 20px;
+            box-shadow: 0 25px 50px rgba(233,30,99,0.2);
+            max-width: 850px;
+            width: 100%;
+            text-align: center;
+            border: 2px solid rgba(255,255,255,0.8);
+            position: relative;
+            z-index: 1;
+        }
+        .envelope {
+            font-size: 120px;
+            cursor: pointer;
+            transition: transform 0.5s;
+            display: inline-block;
+            user-select: none;
+        }
+        .envelope:hover { transform: scale(1.1); }
+        .envelope.open {
+            animation: openEnvelope 1s forwards;
+        }
+        @keyframes openEnvelope {
+            0% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.3) rotate(-10deg); }
+            100% { transform: scale(0) rotate(20deg); opacity: 0; }
+        }
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            font-size: 30px;
+            animation: confettiFall 3s forwards;
+        }
+        @keyframes confettiFall {
+            0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+            100% { opacity: 0; transform: translateY(500px) rotate(720deg) scale(0.3); }
+        }
+        .envelope-content { display: none; }
+        .envelope-content.show { display: block; animation: fadeIn 0.8s; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(40px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .btn {
+            padding: 15px 50px;
+            font-size: 2.8rem;
+            font-family: 'Amatic SC', cursive;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+            box-shadow: 0 5px 0 #7a4b5c;
+            margin: 10px;
+        }
+        .btn-yes { background: #e91e63; color: white; }
+        .btn-yes:hover { transform: scale(1.1); background: #c2185b; }
+        .btn-no { background: #b0bec5; color: #37474f; }
+        .btn-no:hover { background: #90a4ae; }
+        .page { display: none; }
+        .page.active { display: block; }
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .photo-grid img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 25px;
+            border: 3px solid #f8bbd0;
+            transition: transform 0.3s;
+        }
+        .photo-grid img:hover { transform: scale(1.05); }
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            border-radius: 30px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .love-text {
+            background: linear-gradient(135deg, #f06292, #ba68c8);
+            color: white;
+            padding: 25px;border-radius: 40px 10px 40px 10px;
+            font-size: 1.8rem;
+            line-height: 1.8;
+            margin: 20px 0;
+            text-align: left;
+            white-space: pre-line;
+            font-family: 'Amatic SC', cursive;
+        }
+        .big-question {
+            font-size: 4.5rem;
+            color: #880e4f;
+            margin: 20px 0;
+            text-shadow: 3px 3px 0 #f8bbd0;
+        }
+        .btn-restart {
+            font-size: 1.8rem;
+            padding: 12px 40px;
+            margin-top: 25px;
+            background: #ce93d8;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Amatic SC', cursive;
+            transition: 0.3s;
+            box-shadow: 0 4px 0 #7b4b8a;
+        }
+        .btn-restart:hover { transform: scale(1.05); background: #ab47bc; }
+        .gif-deco {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin: 5px;
+            border: 2px solid #f8bbd0;
+        }
+        .gif-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .joke-emoji { font-size: 5rem; margin: 10px 0; }
+        .hidden-btn { display: none; margin-top: 30px; }
+        .hidden-btn.show { display: inline-block; }
+        .hearts { font-size: 3rem; letter-spacing: 15px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="app">
+
+    <!-- СТРАНИЦА 1: Конверт -->
+    <div class="page active" id="page1">
+        <div class="envelope" id="envelope">✉️</div>
+        <div class="envelope-content" id="envelopeContent">
+            <h1>🌸 Киця, ты точно хочешь открыть файл? 🌸</h1>
+            <div>
+                <button class="btn btn-yes" onclick="showPage(3)">ДА 😍</button>
+                <button class="btn btn-no" id="noButton">НЕТ 🙈</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- СТРАНИЦА 2: Грустный кот -->
+    <div class="page" id="page2">
+        <img class="gif-style" src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3MTY2Mm1mZG1uNzZkaDQ3ejVod3BoZ216YjlvZmw4cHB4bmFxdDZyaiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/wSxNZ8sksBiV2NVOfq/giphy.gif" alt="Грустный котик" style="width:200px;height:200px;object-fit:cover;border-radius:50%;border:5px solid #f8bbd0;">
+        <h1 style="color:#546e7a;">Ой... мне так грустно...</h1>
+        <p>Но я всё равно тебя очень люблю! ❤️</p>
+        <button class="btn btn-yes" onclick="showPage(3)">Ну ладно, ДА! 😊</button>
+    </div>
+
+    <!-- СТРАНИЦА 3: Шутка -->
+    <div class="page" id="page3">
+        <div class="joke-emoji">😢😭💔</div>
+        <h1 style="color:#546e7a;">у меня появилась другая...</h1>
+        <button class="btn btn-yes hidden-btn" id="jokeBtn" onclick="showPage(4)">шутка!!!! 😝</button>
+    </div>
+
+    <!-- СТРАНИЦА 4: Главная -->
+    <div class="page" id="page4">
+        <h1 style="font-size:3.5rem;color:#d81b60;">✨ Ты сделала очень правильный выбор! ✨</h1>
+        <div class="big-question">❤️ ЛЕЕЧКА, ТЫ БУДЕШЬ МОЕЙ ДЕВУШКОЙ? ❤️</div>
+
+        <div class="gif-row">
+            <img class="gif-deco" src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3dHJ6c2kxbXJrNm9lemEwdTM3cDA2ZHRub3cweWp1NWZ1c2gwNjNzZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/u9WydKj8W1I35fBzda/giphy.gif">
+            <img class="gif-deco" src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3Zjd3bmxzdGRoMnowbmxrcXcwazYyb3Ywa3Z1Y200dTNkZDY3NTFtMSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/rLybELHz4u0p2BYrox/giphy.gif">
+            <img class="gif-deco" src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3dHJ6c2kxbXJrNm9lemEwdTM3cDA2ZHRub3cweWp1NWZ1c2gwNjNzZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/u9WydKj8W1I35fBzda/giphy.gif">
+        </div>
+
+        <p style="font-size:2.8rem;color:#880e4f;font-weight:bold;">ты моя любовь ❤️</p>
+        <div class="photo-grid">
+            <img src="https://i.imgur.com/p9cJjC6.jpeg" alt="Фото 1">
+            <img src="https://i.imgur.com/kPyeCtA.jpeg" alt="Фото 2">
+            <img src="https://i.imgur.com/A0nBq5H.jpeg" alt="Фото 3">
+        </div>
+
+        <p style="font-size:2.2rem;color:#880e4f;">Наша песня 🎵</p>
+        <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/ltYq-jalYm0?autoplay=1&loop=1&playlist=ltYq-jalYm0" 
+                    title="Feist - My Moon My Man" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+            </iframe>
+        </div>
+
+        <div class="love-text">
+            Я так хочу, чтоб ты была моей,
+            Чтоб каждый день стал ярче и теплей.
+            Хочу смеяться и грустить с тобой,
+            И знать, что ты всегда рядом со мной.
+            В тяжёлый час тебя не отпущу,
+            Поддержкой и опорой стать хочу.
+            И если спросишь, в чём мечта моя —
+            Я просто хочу, чтобы ты была моя.
+
+            Леечка, хоть мы и не так много знакомы, но этого достаточно для того, чтобы я поняла, как сильно я люблю и скучаю по тебе каждый день. Ты — то, что я хочу видеть рядом с собой. Ты — тот человек, с которым я открываю чат каждый день, каждое утро и ночь.
+
+            Я безумно хочу, чтобы ты стала моей девушкой. Я приму любой ответ ❤️
+        </div>
+
+        <div class="hearts">💗 💖 💗 💖 💗</div>
+        <button class="btn-restart" onclick="showPage(1)">🔄 Начать сначала</button>
+    </div>
+</div>
+
+<script>
+    // Конверт
+    const envelope = document.getElementById('envelope');
+    const envelopeContent = document.getElementById('envelopeContent');
+
+    envelope.addEventListener('click', function() {
+        this.classList.add('open');
+        for (let i = 0; i < 50; i++) {
+            setTimeout(() => {
+                const flower = document.createElement('div');
+                flower.className = 'confetti';
+                flower.textContent = ['🌸','🌷','🌹','🌺','🌻','🌼','💐','🌸'][Math.floor(Math.random()*8)];
+                flower.style.left = (10 + Math.random() * 80) + '%';
+                flower.style.top = '-10%';
+                flower.style.fontSize = (20 + Math.random() * 40) + 'px';
+                flower.style.animationDuration = (2 + Math.random() * 2) + 's';
+                document.body.appendChild(flower);
+                setTimeout(() => { flower.remove(); }, 4000);
+            }, i * 60);
+        }
+        setTimeout(() => {
+            envelopeContent.classList.add('show');
+        }, 800);
+    });
+
+    // Кнопка "НЕТ" убегает
+    const noBtn = document.getElementById('noButton');
+    if (noBtn) {
+        noBtn.addEventListener('mouseover', function() {
+            const container = document.querySelector('.container');
+            const btnRect = this.getBoundingClientRect();
+            const maxX = container.clientWidth - btnRect.width - 30;
+            const maxY = container.clientHeight - btnRect.height - 30;
+            this.style.position = 'relative';
+            this.style.left = Math.max(0, Math.random() * maxX) + 'px';
+            this.style.top = Math.max(0, Math.random() * maxY) + 'px';
+            const texts = ["Не жми 😢", "Я обижусь!", "Пожалуйста...", "Лучше нажми ДА!", "Ты чего? 😅"];
+            this.textContent = texts[Math.floor(Math.random() * texts.length)];
+        });
+        noBtn.addEventListener('click', function() {
+            showPage(2);
+        });
+    }
+
+    // Переключение страниц
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page' + pageId).classList.add('active');
+        document.body.style.background = pageId === 2 ? '#eceff1' : '#fce4ec';
+        if (pageId === 3) {
+            setTimeout(() => {
+                document.getElementById('jokeBtn').classList.add('show');
+            }, 3000);
+        }
+    }
+
+    // Звёзды при клике
+    document.addEventListener('click', function(e) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.textContent = '✦';
+        star.style.left = (e.clientX - 15) + 'px';
+        star.style.top = (e.clientY - 15) + 'px';
+        star.style.position = 'fixed';
+        star.style.fontSize = (20 + Math.random() * 30) + 'px';
+        star.style.color = ['#fff', '#ffb6c1', '#ff69b4', '#ff1493'][Math.floor(Math.random() * 4)];
+        star.style.pointerEvents = 'none';
+        star.style.zIndex = '999';
+        document.body.appendChild(star);
+        setTimeout(() => star.remove(), 3000);
+    });
+</script>
+
+</body>
+</html>
